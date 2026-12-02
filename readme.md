@@ -1,18 +1,24 @@
 # Marketing Forecasting & ML Web Application
 
-**Forecast Studio** is an end-to-end, local-first web application that turns marketing CSV/XLSX data into validated KPIs, plain-language business insights, and an automatically selected time-series forecast with downloadable dashboard reports.
+**Forecast Studio** is an end-to-end, local-first marketing analytics project. It includes a web application that turns marketing CSV/XLSX data into validated KPIs, plain-language business insights, and an automatically selected time-series forecast with downloadable dashboard reports, plus a **Power BI dashboard** (`المشروع.pbix`) for interactive executive/product/marketing analysis.
 
 > **Arabic guide (pages, buttons, code):** [GUIDE_AR.md](GUIDE_AR.md)  
 > **Project summary:** [Project Description.docx](Project%20Description.docx)  
 > **Full technical documentation:** [Project Documentation.docx](Project%20Documentation.docx)
 
-## What the app does
+## What the project includes
 
+### Web app (Forecast Studio)
 - **Upload & validate**: Upload up to 5 datasets (CSV/XLSX) or load bundled demo data. Auto-detects dataset type, allows remapping, validates quality, and shows blocking issues.
 - **Business insights**: KPI cards, monthly revenue chart, top categories/channels, and a generated business story (headline, summary, highlights, watchouts, recommendations).
 - **Auto best-model forecasting**: Trains available models on chronological splits, selects the best model by validation WAPE (with a small baseline-preference rule), and produces holdout metrics when possible.
 - **Dashboard report**: Forecast chart with 80%/95% intervals, reliability notes, model comparison, and caveats.
 - **Exports**: Colored 2-page **PDF dashboard** (ReportLab + Matplotlib) and styled **Excel workbook** (OpenPyXL) with KPI cards, charts, and supporting sheets.
+
+### Power BI dashboard (`المشروع.pbix`)
+- **Executive Overview**: KPI cards (Revenue, Transactions, Quantity, Avg Transaction Value), revenue by country, monthly revenue trend, customer loyalty, and product/category pivot with slicers.
+- **Product**: Revenue/customers by brand, category, country, and acquisition channel.
+- **Marketing**: Expected uplift by channel, events by traffic source/device type/event type, with marketing slicers.
 
 ## Simplified workflow (UI)
 
@@ -29,6 +35,7 @@ Legacy routes redirect: `/configure` → `/insights`; `/training`, `/results`, `
 | Backend | Python, FastAPI, Uvicorn, Pandas, NumPy, scikit-learn, statsmodels, SciPy |
 | Exports | ReportLab, Matplotlib, OpenPyXL |
 | Frontend | React 19, TypeScript, Vite, React Router, Recharts |
+| BI Dashboard | Microsoft Power BI Desktop (`.pbix`) |
 | Testing | Pytest, httpx |
 
 ## Model catalog (backend)
@@ -58,6 +65,7 @@ The simplified UI always sends `models: ["auto"]` with `use_auto_selection: true
 ├── campaigns.csv
 ├── products.csv
 ├── customers.csv
+├── المشروع.pbix              # Power BI dashboard (Executive/Product/Marketing)
 ├── GUIDE_AR.md               # Arabic detailed guide
 ├── Project Description.docx  # Short project description
 ├── Project Documentation.docx# Full project documentation
@@ -69,6 +77,7 @@ The simplified UI always sends `models: ["auto"]` with `use_auto_selection: true
 
 - Python 3.11+ (tested with newer 3.x)
 - Node.js 18+ (tested with Node 22)
+- Microsoft Power BI Desktop (optional, to open `المشروع.pbix`)
 
 ## Setup
 
@@ -159,7 +168,8 @@ Main endpoint groups:
 - `expected_uplift` from campaigns is treated as a planning assumption only.
 - Forecasts are trained/evaluated from uploaded data (no mocks/hardcoded predictions).
 - Sessions and jobs are stored locally under `backend/storage/`.
-- The app is designed for local/demo and technical review; production multi-user hardening is out of scope.
+- `events.csv` (~84MB) and `المشروع.pbix` (~54MB) are large files; GitHub accepts them under the 100MB file limit, but Git LFS is recommended if the repo grows further.
+- The project is designed for local/demo and technical review; production multi-user hardening is out of scope.
 
 ## Documentation
 
